@@ -39,6 +39,7 @@ export const ESTADOS: { clave: Estado; nombre: string; color: string }[] = [
   { clave: "APROBADA", nombre: "Aprobada", color: "bg-emerald-100 text-emerald-800" },
   { clave: "RECHAZADA", nombre: "Rechazada", color: "bg-red-100 text-red-700" },
   { clave: "CODIGO_CREADO", nombre: "Código creado", color: "bg-teal-100 text-teal-800" },
+  { clave: "APROBADA_CLIENTE", nombre: "Aprobado por cliente", color: "bg-lime-100 text-lime-800" },
   { clave: "CARGADA_EN_PRODUCCION", nombre: "Cargada en producción", color: "bg-green-100 text-green-800" },
   { clave: "CERRADA", nombre: "Cerrada / Devuelta", color: "bg-slate-200 text-slate-700" },
 ];
@@ -54,6 +55,7 @@ export const ACCION_ESTADO: Record<Estado, string> = {
   APROBADA: "Aprobar",
   RECHAZADA: "Rechazar",
   CODIGO_CREADO: "Cargar código de pieza",
+  APROBADA_CLIENTE: "Registrar aprobación del cliente",
   CARGADA_EN_PRODUCCION: "Marcar como código cargado en el sistema productivo",
   CERRADA: "Cerrar / devolver al cliente",
 };

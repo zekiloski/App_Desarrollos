@@ -14,5 +14,10 @@ export const MIGRACIONES: { nombre: string; checksum: string; sql: string }[] = 
     "nombre": "20261126000000_ver_recorrido",
     "checksum": "cda9e9a1173c8cc843d3791ce81c02e17052a07f241772eaf387a1f11f5497e1",
     "sql": "-- AlterTable\nALTER TABLE `Usuario` ADD COLUMN `verRecorrido` BOOLEAN NOT NULL DEFAULT false;\n\n-- Habilitados de entrada: Oficina Técnica, José Melián y Pablo Del Boca. El administrador lo cambia por usuario.\nUPDATE `Usuario` SET `verRecorrido` = true\nWHERE `rol` IN ('ADMIN', 'OFICINA_TECNICA')\n   OR `nombre` LIKE '%Jose%Melian%'\n   OR `nombre` LIKE '%Pablo%Del%Boca%'\n   OR `nombre` LIKE '%Pablo%Delboca%';\n"
+  },
+  {
+    "nombre": "20261130000000_aprobada_cliente",
+    "checksum": "7465b2638db143043e11d5f59c542a6f758e761d0953195fb714fcd64ea3f82e",
+    "sql": "-- AlterTable\nALTER TABLE `Solicitud` MODIFY `estado` ENUM('INGRESADA', 'RECIBIDA_EN_PLANTA', 'EN_ANALISIS', 'MEDICIONES_PLANO', 'DEFINICION_PROCESOS', 'EVALUACION_MATRIZ', 'APROBADA', 'RECHAZADA', 'CODIGO_CREADO', 'APROBADA_CLIENTE', 'CARGADA_EN_PRODUCCION', 'CERRADA') NOT NULL DEFAULT 'INGRESADA',\n    ADD COLUMN `aprobadaClientePorId` INTEGER NULL,\n    ADD COLUMN `aprobadaClienteEl` DATETIME(3) NULL;\n\n-- AlterTable\nALTER TABLE `MovimientoEstado` MODIFY `estadoAnterior` ENUM('INGRESADA', 'RECIBIDA_EN_PLANTA', 'EN_ANALISIS', 'MEDICIONES_PLANO', 'DEFINICION_PROCESOS', 'EVALUACION_MATRIZ', 'APROBADA', 'RECHAZADA', 'CODIGO_CREADO', 'APROBADA_CLIENTE', 'CARGADA_EN_PRODUCCION', 'CERRADA') NULL,\n    MODIFY `estadoNuevo` ENUM('INGRESADA', 'RECIBIDA_EN_PLANTA', 'EN_ANALISIS', 'MEDICIONES_PLANO', 'DEFINICION_PROCESOS', 'EVALUACION_MATRIZ', 'APROBADA', 'RECHAZADA', 'CODIGO_CREADO', 'APROBADA_CLIENTE', 'CARGADA_EN_PRODUCCION', 'CERRADA') NOT NULL;\n\n-- AddForeignKey\nALTER TABLE `Solicitud` ADD CONSTRAINT `Solicitud_aprobadaClientePorId_fkey` FOREIGN KEY (`aprobadaClientePorId`) REFERENCES `Usuario`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;\n"
   }
 ];

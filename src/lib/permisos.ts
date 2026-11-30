@@ -17,6 +17,7 @@ export type Accion =
   | "tecnico.editar"
   | "solicitud.aprobar"
   | "codigo.gestionar"
+  | "cliente.aprobar"
   | "procesos.catalogo"
   | "admin";
 
@@ -45,6 +46,8 @@ export const PERMISOS_POR_DEFECTO: MatrizPermisos = {
   "tecnico.editar": ["OFICINA_TECNICA", "PRODUCCION", "ADMIN"],
   "solicitud.aprobar": ["OFICINA_TECNICA", "PRODUCCION", "ADMIN"],
   "codigo.gestionar": ["OFICINA_TECNICA", "ADMIN"],
+  // El vendedor le manda los planos al cliente y registra que el cliente los aprobó.
+  "cliente.aprobar": ["VENDEDOR", "ADMIN"],
   "procesos.catalogo": ["OFICINA_TECNICA", "ADMIN"],
   // Usuarios, permisos, avisos y configuración: siempre exclusivo del administrador.
   admin: ["ADMIN"],
@@ -119,6 +122,11 @@ export const GRUPOS_PERMISOS: { titulo: string; permisos: { accion: Accion; nomb
         accion: "codigo.gestionar",
         nombre: "Cargar el código de pieza y exportar a producción",
         detalle: "Incluye marcar la pieza como cargada en el sistema de producción.",
+      },
+      {
+        accion: "cliente.aprobar",
+        nombre: "Registrar que el cliente aprobó los planos",
+        detalle: "Paso previo a cargar el código en el sistema de producción.",
       },
       { accion: "procesos.catalogo", nombre: "Editar la lista de procesos" },
     ],

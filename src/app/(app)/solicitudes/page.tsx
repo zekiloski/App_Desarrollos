@@ -41,6 +41,7 @@ export default async function PaginaSolicitudes({
       include: {
         cliente: { select: { nombre: true } },
         vendedor: { select: { nombre: true } },
+        aprobadaClientePor: { select: { nombre: true } },
         fotos: { select: { rutaMiniatura: true }, orderBy: { id: "asc" }, take: 1 },
       },
     }),
@@ -225,6 +226,14 @@ export default async function PaginaSolicitudes({
                         <span className="font-mono text-sm font-bold text-blue-800">{s.numero}</span>
                       )}
                       <span className={`chip ${colorEstado(s.estado)}`}>{nombreEstado(s.estado)}</span>
+                      {s.aprobadaClienteEl && (
+                        <span
+                          className="chip bg-emerald-100 text-emerald-800"
+                          title={`Registrado por ${s.aprobadaClientePor?.nombre ?? "el vendedor"}`}
+                        >
+                          ✓ Aprobado por cliente y vendedor
+                        </span>
+                      )}
                       {s.enEspera && <span className="chip bg-amber-100 text-amber-800">En espera</span>}
                       {detenida && (
                         <span className="chip bg-red-100 text-red-700">Detenida {sinMovimiento} días</span>

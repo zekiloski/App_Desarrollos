@@ -104,12 +104,18 @@ export async function cambiarEstado(
     if (destino === "CODIGO_CREADO" && codigo) {
       Object.assign(data, { codigoPieza: codigo, codigoCargadoPorId: u.id, codigoCargadoEl: ahora });
     }
+    if (destino === "APROBADA_CLIENTE") {
+      Object.assign(data, { aprobadaClientePorId: u.id, aprobadaClienteEl: ahora });
+    }
     if (destino === "CARGADA_EN_PRODUCCION") {
       Object.assign(data, { cargadaEnProduccionPorId: u.id, cargadaEnProduccionEl: ahora });
     }
   } else {
     // Al volver atrás se deshace lo que ya no vale; el historial conserva lo que pasó.
     if (indiceEstado(destino) < indiceEstado("APROBADA")) Object.assign(data, { aprobada: null, motivoRechazo: null });
+    if (indiceEstado(destino) < indiceEstado("APROBADA_CLIENTE")) {
+      Object.assign(data, { aprobadaClientePorId: null, aprobadaClienteEl: null });
+    }
     if (indiceEstado(destino) < indiceEstado("CARGADA_EN_PRODUCCION")) {
       Object.assign(data, { cargadaEnProduccionPorId: null, cargadaEnProduccionEl: null });
     }

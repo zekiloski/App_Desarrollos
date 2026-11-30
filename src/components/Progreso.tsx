@@ -12,6 +12,7 @@ const CORTO: Record<Estado, string> = {
   APROBADA: "Aprobada",
   RECHAZADA: "Rechazada",
   CODIGO_CREADO: "Código",
+  APROBADA_CLIENTE: "Aprobado por Cliente",
   CARGADA_EN_PRODUCCION: "Código cargado al Sistema",
   CERRADA: "Cerrada",
 };

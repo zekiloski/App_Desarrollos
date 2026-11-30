@@ -28,6 +28,7 @@ enum Estado {
   APROBADA
   RECHAZADA
   CODIGO_CREADO
+  APROBADA_CLIENTE
   CARGADA_EN_PRODUCCION
   CERRADA
 }
@@ -94,6 +95,7 @@ model Usuario {
   piezasEnPoder         Solicitud[] @relation("SolicitudTenidaPor")
   codigosCargados       Solicitud[] @relation("SolicitudCodigoPor")
   cargasEnProduccion    Solicitud[] @relation("SolicitudProduccionPor")
+  aprobacionesCliente   Solicitud[] @relation("SolicitudAprobadaClientePor")
   fotos                 Foto[]
   adjuntos              Adjunto[]
   movimientosEstado     MovimientoEstado[]
@@ -173,6 +175,11 @@ model Solicitud {
   codigoCargadoPorId Int?
   codigoCargadoPor   Usuario?  @relation("SolicitudCodigoPor", fields: [codigoCargadoPorId], references: [id])
   codigoCargadoEl    DateTime?
+
+  // El vendedor le manda los planos al cliente y registra acá que el cliente los aprobó.
+  aprobadaClientePorId Int?
+  aprobadaClientePor   Usuario?  @relation("SolicitudAprobadaClientePor", fields: [aprobadaClientePorId], references: [id])
+  aprobadaClienteEl    DateTime?
 
   cargadaEnProduccionPorId Int?
   cargadaEnProduccionPor   Usuario?  @relation("SolicitudProduccionPor", fields: [cargadaEnProduccionPorId], references: [id])

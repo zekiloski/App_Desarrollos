@@ -34,6 +34,7 @@ const ORDEN: Estado[] = [
   "APROBADA",
   "RECHAZADA",
   "CODIGO_CREADO",
+  "APROBADA_CLIENTE",
   "CARGADA_EN_PRODUCCION",
   "CERRADA",
 ];
@@ -48,7 +49,8 @@ const AVANCES: Record<Estado, Estado[]> = {
   EVALUACION_MATRIZ: ["APROBADA", "RECHAZADA"],
   APROBADA: ["CODIGO_CREADO"],
   RECHAZADA: ["CERRADA"],
-  CODIGO_CREADO: ["CARGADA_EN_PRODUCCION"],
+  CODIGO_CREADO: ["APROBADA_CLIENTE"],
+  APROBADA_CLIENTE: ["CARGADA_EN_PRODUCCION"],
   CARGADA_EN_PRODUCCION: ["CERRADA"],
   CERRADA: [],
 };
@@ -64,6 +66,7 @@ const PERMISO_DESTINO: Record<Estado, Accion> = {
   APROBADA: "solicitud.aprobar",
   RECHAZADA: "solicitud.aprobar",
   CODIGO_CREADO: "codigo.gestionar",
+  APROBADA_CLIENTE: "cliente.aprobar",
   CARGADA_EN_PRODUCCION: "codigo.gestionar",
   CERRADA: "solicitud.cerrar",
 };
@@ -93,7 +96,7 @@ function avancesDelFlujo(s: SolicitudFlujo): Estado[] {
 function retrocesosDelFlujo(s: SolicitudFlujo): Estado[] {
   const excluidos: Estado[] = ["RECHAZADA"];
   if (s.tipoIngreso === "FOTOS") excluidos.push("RECIBIDA_EN_PLANTA");
-  if (s.aprobada === false) excluidos.push("APROBADA", "CODIGO_CREADO", "CARGADA_EN_PRODUCCION");
+  if (s.aprobada === false) excluidos.push("APROBADA", "CODIGO_CREADO", "APROBADA_CLIENTE", "CARGADA_EN_PRODUCCION");
   return ORDEN.slice(0, indiceEstado(s.estado)).filter((e) => !excluidos.includes(e));
 }
 
@@ -149,7 +152,9 @@ export function recorrido(s: Pick<SolicitudFlujo, "tipoIngreso" | "aprobada" | "
   return ORDEN.filter((e) => {
     if (e === "RECIBIDA_EN_PLANTA") return s.tipoIngreso !== "FOTOS" || s.estado === e;
     if (e === "RECHAZADA") return rechazada;
-    if (e === "APROBADA" || e === "CODIGO_CREADO" || e === "CARGADA_EN_PRODUCCION") return !rechazada;
+    if (e === "APROBADA" || e === "CODIGO_CREADO" || e === "APROBADA_CLIENTE" || e === "CARGADA_EN_PRODUCCION") {
+      return !rechazada;
+    }
     return true;
   });
 }

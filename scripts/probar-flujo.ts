@@ -47,6 +47,10 @@ esperar("no se aprueba antes de evaluar matriz", resultado(sol("EN_ANALISIS"), "
 esperar("recepción no aprueba", resultado(sol("EVALUACION_MATRIZ"), "RECEPCION", "APROBADA"), "no");
 esperar("código lo carga Oficina Técnica", resultado(sol("APROBADA"), "OFICINA_TECNICA", "CODIGO_CREADO"), "avance:codigo");
 esperar("producción no carga código", resultado(sol("APROBADA"), "PRODUCCION", "CODIGO_CREADO"), "no");
+esperar("después del código, el vendedor registra la aprobación del cliente", resultado(sol("CODIGO_CREADO", "AMBAS", { codigoPieza: "X1", aprobada: true }), "VENDEDOR", "APROBADA_CLIENTE"), "avance:");
+esperar("sin aprobación del cliente no se carga en el sistema", resultado(sol("CODIGO_CREADO", "AMBAS", { codigoPieza: "X1", aprobada: true }), "ADMIN", "CARGADA_EN_PRODUCCION"), "no");
+esperar("oficina técnica no registra la aprobación del cliente", resultado(sol("CODIGO_CREADO", "AMBAS", { codigoPieza: "X1", aprobada: true }), "OFICINA_TECNICA", "APROBADA_CLIENTE"), "no");
+esperar("aprobado por cliente: se carga en el sistema", avancesPosibles(sol("APROBADA_CLIENTE", "AMBAS", { codigoPieza: "X1", aprobada: true }), "OFICINA_TECNICA"), ["CARGADA_EN_PRODUCCION"]);
 esperar("con código ya cargado no lo vuelve a pedir", resultado(sol("APROBADA", "AMBAS", { codigoPieza: "X1" }), "ADMIN", "CODIGO_CREADO"), "avance:");
 esperar("no se saltean etapas", resultado(sol("EN_ANALISIS"), "ADMIN", "EVALUACION_MATRIZ"), "no");
 esperar("rechazada solo se cierra", avancesPosibles(sol("RECHAZADA", "AMBAS", { aprobada: false }), "ADMIN"), ["CERRADA"]);

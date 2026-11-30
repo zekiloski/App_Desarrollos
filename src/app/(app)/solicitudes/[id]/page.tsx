@@ -70,6 +70,7 @@ export default async function PaginaFicha({ params, searchParams }: Props) {
       procesos: { orderBy: { orden: "asc" }, include: { proceso: { select: { id: true, nombre: true } } } },
       adjuntos: { orderBy: { id: "asc" }, include: { subidoPor: { select: { nombre: true } } } },
       codigoCargadoPor: { select: { nombre: true } },
+      aprobadaClientePor: { select: { nombre: true } },
       cargadaEnProduccionPor: { select: { nombre: true } },
       exportaciones: { orderBy: { id: "desc" }, take: 1, include: { usuario: { select: { nombre: true } } } },
       movimientosUbicacion: {
@@ -343,6 +344,20 @@ export default async function PaginaFicha({ params, searchParams }: Props) {
                     Etiqueta QR con este código
                   </Link>
                 </div>
+              )}
+
+              {s.aprobadaClienteEl ? (
+                <p className="rounded-xl bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+                  <strong>✓ Planos aprobados por el cliente y el vendedor</strong>
+                  {s.aprobadaClientePor && <> ({s.aprobadaClientePor.nombre})</>} el {fechaHora(s.aprobadaClienteEl)}
+                </p>
+              ) : (
+                s.estado === "CODIGO_CREADO" && (
+                  <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900">
+                    <strong>Falta la aprobación del cliente:</strong> el vendedor envía los planos al cliente y,
+                    cuando los aprueba, lo registra acá antes de cargar el código en el sistema.
+                  </p>
+                )
               )}
 
               {s.cargadaEnProduccionPor && s.cargadaEnProduccionEl ? (
