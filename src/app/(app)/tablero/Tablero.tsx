@@ -29,6 +29,7 @@ export type Tarjeta = SolicitudFlujo & {
   urgencia: Urgencia;
   sector: string | null;
   estante: string | null;
+  motivoEspera: string | null;
   dias: number;
   miniatura: string | null;
 };
@@ -59,7 +60,11 @@ function CuerpoTarjeta({ t }: { t: Tarjeta }) {
       <p className="mt-1 line-clamp-2 text-sm text-slate-600">{t.descripcion}</p>
       <p className="mt-1 truncate text-xs text-slate-500">Cargó: {t.cargadaPor}</p>
       <div className="mt-2 flex flex-wrap items-center gap-1">
-        {t.enEspera && <span className="chip bg-amber-100 text-amber-800">En espera</span>}
+        {t.enEspera && (
+          <span className="chip bg-amber-100 text-amber-800" title={t.motivoEspera ? `Motivo: ${t.motivoEspera}` : undefined}>
+            En espera
+          </span>
+        )}
         {(t.urgencia === "ALTA" || t.urgencia === "URGENTE") && (
           <span className={`chip ${COLOR_URGENCIA[t.urgencia]}`}>{URGENCIAS[t.urgencia]}</span>
         )}

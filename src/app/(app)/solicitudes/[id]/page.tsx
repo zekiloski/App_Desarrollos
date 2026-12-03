@@ -166,6 +166,9 @@ export default async function PaginaFicha({ params, searchParams }: Props) {
           <span className={`chip ${colorEstado(s.estado)}`}>{nombreEstado(s.estado)}</span>
           {s.enEspera && <span className="chip bg-amber-100 text-amber-800">En espera</span>}
           <span className={`chip ${COLOR_URGENCIA[s.urgencia]}`}>Urgencia {URGENCIAS[s.urgencia].toLowerCase()}</span>
+          {s.enEspera && s.motivoEspera && (
+            <span className="text-sm font-semibold text-amber-700">Motivo: {s.motivoEspera}</span>
+          )}
         </div>
         <p className="mt-1 text-lg font-semibold">{s.cliente.nombre}</p>
         <p className="text-sm text-slate-500">
@@ -175,11 +178,6 @@ export default async function PaginaFicha({ params, searchParams }: Props) {
           <div className="mt-4">
             <Progreso estado={s.estado} tipoIngreso={s.tipoIngreso} enEspera={s.enEspera} aprobada={s.aprobada} />
           </div>
-        )}
-        {s.enEspera && s.motivoEspera && (
-          <p className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900">
-            <strong>En espera:</strong> {s.motivoEspera}
-          </p>
         )}
         {s.estado === "RECHAZADA" || (s.estado === "CERRADA" && s.aprobada === false) ? (
           <p className="mt-2 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-800">

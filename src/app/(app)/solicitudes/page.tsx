@@ -235,6 +235,11 @@ export default async function PaginaSolicitudes({
                         </span>
                       )}
                       {s.enEspera && <span className="chip bg-amber-100 text-amber-800">En espera</span>}
+                      {s.enEspera && s.motivoEspera && (
+                        <span className="line-clamp-2 text-sm font-semibold text-amber-700">
+                          Motivo: {s.motivoEspera}
+                        </span>
+                      )}
                       {detenida && (
                         <span className="chip bg-red-100 text-red-700">Detenida {sinMovimiento} días</span>
                       )}
